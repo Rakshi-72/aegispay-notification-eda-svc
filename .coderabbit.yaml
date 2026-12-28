@@ -1,0 +1,17 @@
+language: en-US
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "**/*.java"
+      instructions: >
+        Verify pure EDA constraint (zero inbound business HTTP endpoints), SSRF validation before socket open,
+        dual-secret HMAC signing, non-blocking delayed Kafka retry ladder/DLQ, and token-only webhook payloads (ADR-013).
+chat:
+  auto_reply: true
