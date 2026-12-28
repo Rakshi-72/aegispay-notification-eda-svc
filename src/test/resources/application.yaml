@@ -1,0 +1,44 @@
+"%test":
+  quarkus:
+    http:
+      test-port: 0
+    devservices:
+      enabled: false
+    mongodb:
+      devservices:
+        enabled: false
+      health:
+        enabled: false
+    kafka:
+      devservices:
+        enabled: false
+  aegis:
+    mongodb:
+      auto-migrate: false
+    webhook:
+      active-secret: test-webhook-active-secret
+      previous-secret: test-webhook-previous-secret
+  mp:
+    messaging:
+      incoming:
+        payment-events-in:
+          connector: smallrye-in-memory
+        ledger-events-in:
+          connector: smallrye-in-memory
+        webhook-retry-1m-in:
+          connector: smallrye-in-memory
+        webhook-retry-10m-in:
+          connector: smallrye-in-memory
+        webhook-retry-1h-in:
+          connector: smallrye-in-memory
+        webhook-replay-cmd-in:
+          connector: smallrye-in-memory
+      outgoing:
+        webhook-retry-1m-out:
+          connector: smallrye-in-memory
+        webhook-retry-10m-out:
+          connector: smallrye-in-memory
+        webhook-retry-1h-out:
+          connector: smallrye-in-memory
+        webhook-dlq-out:
+          connector: smallrye-in-memory

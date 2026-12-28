@@ -1,0 +1,17 @@
+version: 1
+templates:
+  - eventType: AUTHORIZED
+    title: Payment Authorized
+    bodyTemplate: '{"event":"payment.authorized","eventId":"{{eventId}}","paymentId":"{{paymentId}}","amount":"{{amount}}","currency":"{{currency}}"}'
+  - eventType: CAPTURED
+    title: Payment Captured
+    bodyTemplate: '{"event":"payment.captured","eventId":"{{eventId}}","paymentId":"{{paymentId}}","amount":"{{amount}}","currency":"{{currency}}"}'
+  - eventType: REFUND_REQUESTED
+    title: Refund Requested
+    bodyTemplate: '{"event":"payment.refund_requested","eventId":"{{eventId}}","paymentId":"{{paymentId}}","amount":"{{amount}}","currency":"{{currency}}"}'
+  - eventType: FAILED
+    title: Payment Failed
+    bodyTemplate: '{"event":"payment.failed","eventId":"{{eventId}}","paymentId":"{{paymentId}}","amount":"{{amount}}","currency":"{{currency}}"}'
+  - eventType: LEDGER_POSTED
+    title: Ledger Entry Posted
+    bodyTemplate: '{"event":"ledger.posted","eventId":"{{eventId}}","paymentId":"{{paymentId}}","amount":"{{amount}}","currency":"{{currency}}"}'

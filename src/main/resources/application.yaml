@@ -1,0 +1,173 @@
+quarkus:
+  application:
+    name: aegispay-notification-eda-svc
+  http:
+    port: 8084
+  mongodb:
+    connection-string: mongodb://localhost:27017/?replicaSet=rs0
+    database: webhooks_db
+  virtual-threads:
+    enabled: true
+
+aegis:
+  sdk:
+    arch: EDA
+  mongodb:
+    auto-migrate: true
+  webhook:
+    # Supply via External Secrets Operator / Vault / environment in deployed environments.
+    active-secret: "${AEGIS_WEBHOOK_ACTIVE_SECRET:}"
+    previous-secret: "${AEGIS_WEBHOOK_PREVIOUS_SECRET:}"
+    default-target-url: "${AEGIS_WEBHOOK_DEFAULT_TARGET_URL:https://webhooks.example.com/aegispay}"
+
+mp:
+  messaging:
+    incoming:
+      payment-events-in:
+        connector: smallrye-kafka
+        topic: aegis.payment.events.v1
+        group:
+          id: aegispay-notification-eda-svc
+        bootstrap:
+          servers: localhost:9092
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+        enable:
+          auto:
+            commit: false
+      ledger-events-in:
+        connector: smallrye-kafka
+        topic: aegis.ledger.events.v1
+        group:
+          id: aegispay-notification-eda-svc
+        bootstrap:
+          servers: localhost:9092
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+        enable:
+          auto:
+            commit: false
+      webhook-retry-1m-in:
+        connector: smallrye-kafka
+        topic: aegis.webhook.retry.1m.v1
+        group:
+          id: aegispay-notification-eda-svc
+        bootstrap:
+          servers: localhost:9092
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+        enable:
+          auto:
+            commit: false
+      webhook-retry-10m-in:
+        connector: smallrye-kafka
+        topic: aegis.webhook.retry.10m.v1
+        group:
+          id: aegispay-notification-eda-svc
+        bootstrap:
+          servers: localhost:9092
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+        enable:
+          auto:
+            commit: false
+      webhook-retry-1h-in:
+        connector: smallrye-kafka
+        topic: aegis.webhook.retry.1h.v1
+        group:
+          id: aegispay-notification-eda-svc
+        bootstrap:
+          servers: localhost:9092
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+        enable:
+          auto:
+            commit: false
+      webhook-replay-cmd-in:
+        connector: smallrye-kafka
+        topic: aegis.webhook.replay.cmd.v1
+        group:
+          id: aegispay-notification-eda-svc
+        bootstrap:
+          servers: localhost:9092
+        key:
+          deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value:
+          deserializer: org.apache.kafka.common.serialization.ByteArrayDeserializer
+        enable:
+          auto:
+            commit: false
+    outgoing:
+      webhook-retry-1m-out:
+        connector: smallrye-kafka
+        topic: aegis.webhook.retry.1m.v1
+        bootstrap:
+          servers: localhost:9092
+        key:
+          serializer: org.apache.kafka.common.serialization.StringSerializer
+        value:
+          serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+        acks: all
+        enable:
+          idempotence: true
+      webhook-retry-10m-out:
+        connector: smallrye-kafka
+        topic: aegis.webhook.retry.10m.v1
+        bootstrap:
+          servers: localhost:9092
+        key:
+          serializer: org.apache.kafka.common.serialization.StringSerializer
+        value:
+          serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+        acks: all
+        enable:
+          idempotence: true
+      webhook-retry-1h-out:
+        connector: smallrye-kafka
+        topic: aegis.webhook.retry.1h.v1
+        bootstrap:
+          servers: localhost:9092
+        key:
+          serializer: org.apache.kafka.common.serialization.StringSerializer
+        value:
+          serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+        acks: all
+        enable:
+          idempotence: true
+      webhook-dlq-out:
+        connector: smallrye-kafka
+        topic: aegis.webhook.dlq.v1
+        bootstrap:
+          servers: localhost:9092
+        key:
+          serializer: org.apache.kafka.common.serialization.StringSerializer
+        value:
+          serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+        acks: all
+        enable:
+          idempotence: true
+
+"%mtls":
+  quarkus:
+    tls:
+      webhook-outbound:
+        reload-period: 30s
+        protocols: TLSv1.3
+        key-store:
+          pem:
+            "0":
+              cert: "${AEGIS_PKI_DIR:../aegispay-platform-sdk/infra/pki/generated}/notification-eda-svc.pem"
+              key: "${AEGIS_PKI_DIR:../aegispay-platform-sdk/infra/pki/generated}/notification-eda-svc.key"
+        trust-store:
+          pem:
+            certs: "${AEGIS_PKI_DIR:../aegispay-platform-sdk/infra/pki/generated}/ca-bundle.pem"

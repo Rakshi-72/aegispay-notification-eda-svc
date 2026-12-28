@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "labels": ["dependencies", "renovate"],
+  "packageRules": [
+    {
+      "matchPackagePrefixes": ["com.aegispay:"],
+      "groupName": "AegisPay Platform SDK & Contracts",
+      "automerge": false
+    }
+  ]
+}
