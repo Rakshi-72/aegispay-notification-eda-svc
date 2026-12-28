@@ -15,6 +15,16 @@
   <name>AegisPay Service :: Notification Webhooks (EDA)</name>
   <description>Pure event-driven webhook delivery engine (Kafka events, retry topic ladder, DLQ, replay command topic, dual-secret HMAC, SSRF guard). ZERO inbound business HTTP endpoints.</description>
 
+  <repositories>
+    <repository>
+      <id>github</id>
+      <name>GitHub Packages (AegisPay Platform SDK)</name>
+      <url>https://maven.pkg.github.com/rakshi-72/aegispay-platform-sdk</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>true</enabled></snapshots>
+    </repository>
+  </repositories>
+
   <dependencies>
     <dependency>
       <groupId>com.aegispay</groupId>
